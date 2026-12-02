@@ -26,7 +26,8 @@ from .base import AcquisitionBackend, BackendError, RawRecord
 # Target SI midpoints per scale, used to back out a plausible raw voltage.
 # These are illustrative operating points for simulation only, not calibration.
 _SI_MIDPOINT = {
-    "setra_264_01": 0.0,  # Pa, near zero dP
+    "setra_264_005": 0.0,  # Pa, near zero dP
+    "setra_264_01": 0.0,
     "setra_264_025": 0.0,
     "setra_264_05": 0.0,
     "setra_264_1": 0.0,
