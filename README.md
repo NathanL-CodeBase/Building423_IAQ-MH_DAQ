@@ -235,7 +235,7 @@ The DAQ PC clock is set by NetTime 3.1.4, installed 2026-11-09 as a service that
 
 ## Contact
 
-Nathan Lima, National Institute of Standards and Technology, Engineering Laboratory, Energy and Environment Division, Indoor Air Quality and Ventilation Group. Contact: nathan.lima@nist.gov.
+Nathan Lima, National Institute of Standards and Technology, Engineering Laboratory, Building Energy and Environment Division, Indoor Air Quality and Ventilation Group. Contact: nathan.lima@nist.gov.
 
 ## Citation
 
