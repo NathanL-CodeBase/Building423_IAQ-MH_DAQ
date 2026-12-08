@@ -53,15 +53,13 @@ Ordered roughly by when each should happen.
 
 7. **Fold into `Building423_IAQ-MH_DAQ`.** Merged with full history as v2.0.0 on 2026-11-22 in `NathanL-CodeBase/Building423_IAQ-MH_DAQ`. Remaining, in order: push to `usnistgov/Building423_IAQ-MH_DAQ` as NathanL-NIST over SSH; move the DAQ PC daemon to a clone of this repository (copy `daq_local.json` by hand, log the stop and start in `operations_log.md`); set up Splinterware autostart; then archive `NIST_mh-daq-rebuild` on GitHub.
 
-8. **Bedroom 2 PAC dP sensor swap (next maintenance day, date not set).** `dP_Liv-Lo_M1_C1` carries a Setra 264 +/-0.1 in WC across the Bedroom 2 PAC (since 2026-12-01 13:59:50) and reads about 1 Pa. Replace it with a +/-0.05 in WC unit. The `setra_264_005` scale is already in `daq_config.json`. On the day:
-   - Record the swap time and the new sensor's serial number.
-   - In `cdaq.channels`, change the channel's `scale` from `setra_264_01` to `setra_264_005`, and add a `channel_status.events` entry (event `swapped`) with the time, range, and serial number.
-   - Keep the same port orientation (high to the room, low inside the PAC).
-   - Restart the daemon (the scale change does not live-reload), then add rows to `operations_log.md` for the swap and for the restart stop and start times.
-   - The column name stays `dP_Liv-Lo_M1_C1`; the range change is recorded only in the metadata file and the event.
+8. **Finish the 2026-12-07 slot 1 changes.** The Bedroom 2 PAC sensor on `dP_Liv-Lo_M1_C1` was swapped to a Setra 264 +/-0.05 in WC at 11:18:44, and the config now uses `setra_264_005` for it. `dP_Liv-Hi_M1_C0` was reattached at 11:09:28. Remaining:
+   - Restart the daemon so it loads `setra_264_005` (scale changes do not live-reload). Until then `dP_Liv-Lo_M1_C1_Pa` reads 2x high. Add a row to `operations_log.md` with the stop and start times.
+   - Record serial numbers for both sensors, the C0 port orientation, and a check that the C1 ports are unchanged (high to the room, low inside the PAC). Update the two `channel_status.events` entries and the `setra_264_005` description.
+   - Record serial numbers for the sensors that lack them: `dP_Fam-W-Hi_M1_C6`, the +/-1.0 and +/-1.5 in WC filter dP units, the Electra-Flo G5, the in-use HMP155 and HMP45A probes, and the AIO 2. The `setra_264_01` scale lists s/n 1873020 but eight channels share it; find which sensor that is.
 
 9. **Smaller items:**
-   - **Disconnected sensors.** Reattach or retire the sensors tagged offline in `channel_status`, and record the date in config and `operations_log.md`. These are six slot 1 Setra 264 envelope channels and the Attic, Ba1, UR, and HVAC supply HMP T and RH probes.
+   - **Disconnected sensors.** Reattach or retire the sensors tagged offline in `channel_status`, and record the date in config and `operations_log.md`. These are five slot 1 Setra 264 envelope channels and the Attic, Ba1, UR, and HVAC supply HMP T and RH probes.
    - **Card grouping.** HVAC supply T and RH sit in their own HVAC System section. Confirm, or fold them back into Temperature and Relative Humidity.
    - **Web endpoint tests.** `web/data_access.py` and the watchdog have tests. The FastAPI routes (snapshot present and absent, trend, weather series, CSV download, cache headers) do not.
    - **Email queue limit.** The DAQ PC queues up to 200 alarm emails. If SMTP is down long enough to fill it, new messages are dropped and logged.

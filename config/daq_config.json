@@ -28,7 +28,7 @@
       "si_factor": 248.84, "si_offset": 0.0
     },
     "setra_264_005": {
-      "description": "Setra 264 +/-0.05 in WC dP, 0-5 V. s/n not recorded. Staged for the Bedroom 2 PAC dP on dP_Liv-Lo_M1_C1; not used until that channel's scale is changed.",
+      "description": "Setra 264 +/-0.05 in WC dP, 0-5 V. s/n not recorded. Bedroom 2 PAC dP on dP_Liv-Lo_M1_C1 since 2026-12-07 11:18:44.",
       "slope": 0.02, "intercept": -0.05,
       "nominal_unit": "inch WC", "si_unit": "Pa",
       "si_factor": 248.84, "si_offset": 0.0
@@ -100,7 +100,7 @@
     "voltage_range": {"min": -10.0, "max": 10.0},
     "channels": [
       {"name": "dP_Liv-Hi_M1_C0",    "physical_channel": "cDAQ1Mod1/ai0", "type": "voltage", "scale": "setra_264_01"},
-      {"name": "dP_Liv-Lo_M1_C1",    "physical_channel": "cDAQ1Mod1/ai1", "type": "voltage", "scale": "setra_264_01"},
+      {"name": "dP_Liv-Lo_M1_C1",    "physical_channel": "cDAQ1Mod1/ai1", "type": "voltage", "scale": "setra_264_005"},
       {"name": "dP_Bed3-E-Hi_M1_C2", "physical_channel": "cDAQ1Mod1/ai2", "type": "voltage", "scale": "setra_264_01"},
       {"name": "dP_Bed3-E-Lo_M1_C3", "physical_channel": "cDAQ1Mod1/ai3", "type": "voltage", "scale": "setra_264_01"},
       {"name": "dP_Fam-S-Hi_M1_C4",  "physical_channel": "cDAQ1Mod1/ai4", "type": "voltage", "scale": "setra_264_01"},
@@ -218,7 +218,6 @@
   "channel_status": {
     "notes": "Dashboard display only. Channels under offline show greyed live value cards with the reason. Logging, the trend picker, plots, and alarms are unchanged, so a sensor reattached before this list is edited still shows its data. events records sensor connections and swaps (local time).",
     "offline": [
-      {"channel": "dP_Liv-Hi_M1_C0",    "since": null, "reason": "Setra 264 envelope sensor not attached to slot 1 (confirmed 2026-10-10)."},
       {"channel": "dP_Bed3-E-Hi_M1_C2", "since": null, "reason": "Setra 264 envelope sensor not attached to slot 1 (confirmed 2026-10-10)."},
       {"channel": "dP_Bed3-E-Lo_M1_C3", "since": null, "reason": "Setra 264 envelope sensor not attached to slot 1 (confirmed 2026-10-10)."},
       {"channel": "dP_Fam-S-Hi_M1_C4",  "since": null, "reason": "Setra 264 envelope sensor not attached to slot 1 (confirmed 2026-10-10)."},
@@ -235,7 +234,9 @@
     ],
     "events": [
       {"time_local": "2026-11-04 18:02:44", "channel": "dP_Fam-W-Hi_M1_C6", "event": "connected", "note": "Setra 264 +/-0.1 in WC (setra_264_01) reattached; time approximate. Reads positive in the logged sign convention."},
-      {"time_local": "2026-12-01 13:59:50", "channel": "dP_Liv-Lo_M1_C1", "event": "connected", "note": "Setra 264 +/-0.1 in WC (setra_264_01), s/n not recorded, attached for the WUI tests to measure pressure drop across the Bedroom 2 PAC, not the living room envelope. High port open to the room, low port inside the PAC between the back of the filters and the box fan, so the PAC pressure drop reads positive. About 1 Pa. Temporary; channel name kept. Planned swap to a +/-0.05 in WC sensor (setra_264_005) on a maintenance day not yet set."}
+      {"time_local": "2026-12-01 13:59:50", "channel": "dP_Liv-Lo_M1_C1", "event": "connected", "note": "Setra 264 +/-0.1 in WC (setra_264_01), s/n not recorded, attached for the WUI tests to measure pressure drop across the Bedroom 2 PAC, not the living room envelope. High port open to the room, low port inside the PAC between the back of the filters and the box fan, so the PAC pressure drop reads positive. About 1 Pa. Temporary; channel name kept. Planned swap to a +/-0.05 in WC sensor (setra_264_005) on a maintenance day not yet set."},
+      {"time_local": "2026-12-07 11:09:28", "channel": "dP_Liv-Hi_M1_C0", "event": "connected", "note": "Setra 264 +/-0.1 in WC (setra_264_01), s/n not recorded, reattached to measure the living room envelope dP. Port orientation not recorded."},
+      {"time_local": "2026-12-07 11:18:44", "channel": "dP_Liv-Lo_M1_C1", "event": "swapped", "note": "Bedroom 2 PAC dP sensor changed from Setra 264 +/-0.1 in WC (setra_264_01) to Setra 264 +/-0.05 in WC (setra_264_005), s/n not recorded. Port orientation not re-confirmed. The daemon kept the setra_264_01 scale until its next restart, so the SI column reads 2x high from this time until that restart; the raw V column is unaffected (Pa = (0.02 V - 0.05) x 248.84)."}
     ]
   },
   "legacy_outdoor": {
